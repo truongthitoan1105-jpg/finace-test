@@ -1,1 +1,805 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ví Thông Minh - Quản Lý Tài Chính & Chi Tiêu Cá Nhân</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #059669;       /* Xanh ngọc bảo */
+            --primary-dark: #047857;
+            --primary-light: #d1fae5;
+            --secondary: #0f172a;     /* Xanh đen tối giản */
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header & Navbar */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+            color: white;
+            padding: 5rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        /* 50/30/20 Calculator */
+        .calc-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .budget-bars {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .budget-item {
+            background: var(--bg);
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .budget-item.wants { border-left-color: var(--info); }
+        .budget-item.savings { border-left-color: var(--warning); }
+
+        .budget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .budget-amount {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--secondary);
+        }
+
+        /* Expense Tracker */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-box {
+            padding: 1.25rem;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .summary-box small {
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-box .amount {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 0.35rem;
+        }
+
+        .text-green { color: var(--primary); }
+        .text-red { color: var(--danger); }
+        .text-dark { color: var(--secondary); }
+
+        .transaction-list {
+            list-style: none;
+            max-height: 360px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+        .transaction-item:hover {
+            background: var(--bg);
+        }
+
+        .transaction-info h4 {
+            font-size: 1rem;
+            color: var(--secondary);
+        }
+
+        .transaction-info span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .transaction-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .delete-btn {
+            background: var(--danger-light);
+            color: var(--danger);
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Tips Section */
+        .tips-bg {
+            background-color: #f1f5f9;
+        }
+
+        .tip-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .tip-number {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">💰 Ví<span>ThôngMinh</span></a>
+            <ul class="nav-links">
+                <li><a href="#phuong-phap">Phương pháp</a></li>
+                <li><a href="#phan-bo">Chia ngân sách 50/30/20</a></li>
+                <li><a href="#so-chi-tieu">Sổ thu chi</a></li>
+                <li><a href="#meo-hay">Mẹo tiết kiệm</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Làm chủ đồng tiền, tự do tương lai</h1>
+            <p>Quản lý chi tiêu không phải là sống kham khổ, mà là biết tiền của bạn đi đâu và để tiền phục vụ mục tiêu cuộc sống của bạn.</p>
+            <div class="btn-group">
+                <a href="#so-chi-tieu" class="btn btn-primary">Ghi chép chi tiêu ngay</a>
+                <a href="#phan-bo" class="btn btn-outline">Tính ngân sách 50/30/20</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Phương pháp quản lý -->
+    <section id="phuong-phap" class="container">
+        <div class="section-title">
+            <h2>3 Nguyên tắc vàng quản lý tài chính</h2>
+            <p>Những nền tảng cốt lõi giúp bạn kiểm soát dòng tiền và xây dựng sự an toàn tài chính bền vững.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Quy tắc 50 / 30 / 20</h3>
+                <p>Chia thu nhập sau thuế thành 3 phần rõ ràng: <strong>50%</strong> cho nhu cầu thiết yếu (nhà cửa, ăn uống), <strong>30%</strong> cho sở thích cá nhân và <strong>20%</strong> để tiết kiệm, trả nợ hoặc đầu tư.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Quỹ khẩn cấp</h3>
+                <p>Hãy luôn dự phòng một khoản tiền mặt tương đương <strong>3 đến 6 tháng chi tiêu sinh hoạt</strong>. Quỹ này giúp bạn vững vàng trước các biến cố như mất việc, ốm đau mà không phải vay nợ.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏺</div>
+                <h3>Trả cho bản thân trước</h3>
+                <p>Ngay khi nhận lương, hãy trích ngay khoản tiết kiệm/đầu tư vào một tài khoản riêng biệt <em>trước khi</em> bắt đầu chi tiêu. Đừng đợi đến cuối tháng mới tiết kiệm số tiền còn dư.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Công cụ tính 50/30/20 -->
+    <section id="phan-bo" class="container" style="padding-top: 1rem;">
+        <div class="section-title">
+            <h2>Công cụ phân bổ thu nhập 50/30/20</h2>
+            <p>Nhập mức thu nhập hàng tháng của bạn để nhận gợi ý chia ngân sách hợp lý nhất.</p>
+        </div>
+
+        <div class="calc-box">
+            <div class="input-group">
+                <label for="monthly-income">Thu nhập hàng tháng của bạn (VNĐ):</label>
+                <input type="number" id="monthly-income" placeholder="Ví dụ: 15000000" value="15000000" min="0" step="500000">
+            </div>
+
+            <div class="budget-bars">
+                <div class="budget-item">
+                    <div class="budget-header">
+                        <strong>🏠 Nhu cầu thiết yếu (50%)</strong>
+                        <span class="budget-amount" id="needs-amount">7.500.000 ₫</span>
+                    </div>
+                    <small style="color: var(--text-light);">Tiền nhà, ăn uống, điện nước, xăng xe, y tế cơ bản.</small>
+                </div>
+
+                <div class="budget-item wants">
+                    <div class="budget-header">
+                        <strong>🎬 Mong muốn & Giải trí (30%)</strong>
+                        <span class="budget-amount" id="wants-amount">4.500.000 ₫</span>
+                    </div>
+                    <small style="color: var(--text-light);">Du lịch, ăn ngoài, mua sắm, cà phê, giải trí.</small>
+                </div>
+
+                <div class="budget-item savings">
+                    <div class="budget-header">
+                        <strong>🌱 Tiết kiệm & Đầu tư (20%)</strong>
+                        <span class="budget-amount" id="savings-amount">3.000.000 ₫</span>
+                    </div>
+                    <small style="color: var(--text-light);">Quỹ khẩn cấp, gửi tiết kiệm, chứng khoán, trả nợ gốc.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Sổ theo dõi chi tiêu -->
+    <section id="so-chi-tieu" class="container">
+        <div class="section-title">
+            <h2>Sổ theo dõi thu chi cá nhân</h2>
+            <p>Ghi lại các khoản thu nhập và chi tiêu mỗi ngày. Dữ liệu được tự động lưu ngay trên trình duyệt của bạn.</p>
+        </div>
+
+        <!-- Thống kê tổng quan -->
+        <div class="summary-cards">
+            <div class="summary-box">
+                <small>Tổng thu nhập</small>
+                <div class="amount text-green" id="total-income">0 ₫</div>
+            </div>
+            <div class="summary-box">
+                <small>Tổng chi tiêu</small>
+                <div class="amount text-red" id="total-expense">0 ₫</div>
+            </div>
+            <div class="summary-box">
+                <small>Số dư hiện tại</small>
+                <div class="amount text-dark" id="total-balance">0 ₫</div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <!-- Form thêm giao dịch -->
+            <div class="card">
+                <h3 style="margin-bottom: 1.25rem;">Thêm giao dịch mới</h3>
+                <form id="transaction-form">
+                    <div class="input-group">
+                        <label for="trans-type">Loại giao dịch</label>
+                        <select id="trans-type">
+                            <option value="expense">💸 Chi tiêu (-)</option>
+                            <option value="income">💵 Thu nhập (+)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="trans-category">Danh mục</label>
+                        <select id="trans-category">
+                            <option value="Ăn uống">🍜 Ăn uống</option>
+                            <option value="Nhà cửa & Hóa đơn">🏠 Nhà cửa & Hóa đơn</option>
+                            <option value="Di chuyển">🛵 Di chuyển</option>
+                            <option value="Mua sắm">🛍️ Mua sắm</option>
+                            <option value="Giải trí">🎮 Giải trí</option>
+                            <option value="Lương / Thưởng">💼 Lương / Thưởng</option>
+                            <option value="Khác">📌 Khác</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="trans-desc">Ghi chú (Nội dung)</label>
+                        <input type="text" id="trans-desc" placeholder="Ví dụ: Tiền ăn trưa, Lương tháng 12..." required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="trans-amount">Số tiền (VNĐ)</label>
+                        <input type="number" id="trans-amount" placeholder="Ví dụ: 50000" min="1000" step="1000" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">+ Lưu giao dịch</button>
+                </form>
+            </div>
+
+            <!-- Danh sách giao dịch -->
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="margin: 0;">Lịch sử giao dịch</h3>
+                    <button id="clear-all-btn" style="background: none; border: none; color: var(--danger); cursor: pointer; font-size: 0.85rem; font-weight: 600;">Xóa tất cả</button>
+                </div>
+                <ul class="transaction-list" id="transaction-list">
+                    <!-- Giao dịch sẽ được JS thêm vào đây -->
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Mẹo tiết kiệm thực tế -->
+    <section id="meo-hay" class="tips-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>5 Mẹo quản lý chi tiêu hiệu quả mỗi ngày</h2>
+                <p>Những thay đổi nhỏ trong thói quen có thể giúp bạn tiết kiệm hàng chục triệu đồng mỗi năm.</p>
+            </div>
+
+            <div class="tip-list">
+                <div class="tip-card">
+                    <span class="tip-number">MẸO #01</span>
+                    <h4>Quy tắc 72 giờ</h4>
+                    <p>Trước khi mua một món đồ không thiết yếu trên mạng, hãy thêm vào giỏ hàng và đợi 72 giờ. 80% cảm giác "muốn mua ngay" sẽ biến mất.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-number">MẸO #02</span>
+                    <h4>Tự nấu ăn và pha cà phê</h4>
+                    <p>Giảm tần suất đặt đồ ăn qua app và uống cà phê ngoài tiệm từ 5 lần/tuần xuống 2 lần/tuần có thể tiết kiệm 1.5 - 2 triệu đồng mỗi tháng.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-number">MẸO #03</span>
+                    <h4>Kiểm tra các gói đăng ký định kỳ</h4>
+                    <p>Rà soát lại các gói xem phim, nghe nhạc, tập gym hoặc ứng dụng tự động trừ tiền hàng tháng mà bạn hiếm khi sử dụng.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-number">MẸO #04</span>
+                    <h4>Tránh bẫy "nâng cấp lối sống"</h4>
+                    <p>Khi thu nhập tăng lên, đừng vội tăng mức chi tiêu tương ứng. Hãy giữ mức sống cũ thêm ít nhất 6 tháng và dồn phần tăng thêm vào đầu tư.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Ví Thông Minh</strong> — Công cụ hỗ trợ quản lý tài chính cá nhân miễn phí.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Lưu ý: Mọi dữ liệu thu chi của bạn được lưu trữ cục bộ (Local Storage) trên trình duyệt, hoàn toàn riêng tư và bảo mật.</p>
+    </footer>
+
+    <!-- JavaScript xử lý tương tác -->
+    <script>
+        // Hàm định dạng tiền tệ VNĐ
+        function formatVND(amount) {
+            return new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND'
+            }).format(amount);
+        }
+
+        // --- 1. CÔNG CỤ TÍNH 50/30/20 ---
+        const incomeInput = document.getElementById('monthly-income');
+        const needsEl = document.getElementById('needs-amount');
+        const wantsEl = document.getElementById('wants-amount');
+        const savingsEl = document.getElementById('savings-amount');
+
+        function calculateBudget() {
+            const income = parseFloat(incomeInput.value) || 0;
+            needsEl.textContent = formatVND(income * 0.5);
+            wantsEl.textContent = formatVND(income * 0.3);
+            savingsEl.textContent = formatVND(income * 0.2);
+        }
+
+        incomeInput.addEventListener('input', calculateBudget);
+        calculateBudget(); // Khởi chạy lần đầu
+
+        // --- 2. SỔ THEO DÕI THU CHI (LOCAL STORAGE) ---
+        const form = document.getElementById('transaction-form');
+        const listEl = document.getElementById('transaction-list');
+        const totalIncomeEl = document.getElementById('total-income');
+        const totalExpenseEl = document.getElementById('total-expense');
+        const totalBalanceEl = document.getElementById('total-balance');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+
+        // Dữ liệu mẫu ban đầu nếu người dùng mở lần đầu
+        const defaultTransactions = [
+            { id: 1, type: 'income', category: 'Lương / Thưởng', desc: 'Lương tháng này', amount: 15000000, date: 'Hôm nay' },
+            { id: 2, type: 'expense', category: 'Nhà cửa & Hóa đơn', desc: 'Tiền thuê nhà + điện nước', amount: 4500000, date: 'Hôm nay' },
+            { id: 3, type: 'expense', category: 'Ăn uống', desc: 'Đi siêu thị tuần', amount: 650000, date: 'Hôm nay' }
+        ];
+
+        let transactions = JSON.parse(localStorage.getItem('vi_thong_minh_data'));
+        if (!transactions) {
+            transactions = defaultTransactions;
+            localStorage.setItem('vi_thong_minh_data', JSON.stringify(transactions));
+        }
+
+        function saveTransactions() {
+            localStorage.setItem('vi_thong_minh_data', JSON.stringify(transactions));
+        }
+
+        function updateUI() {
+            listEl.innerHTML = '';
+
+            let totalIncome = 0;
+            let totalExpense = 0;
+
+            if (transactions.length === 0) {
+                listEl.innerHTML = '<li style="text-align:center; color:#94a3b8; padding: 2rem;">Chưa có giao dịch nào. Hãy thêm giao dịch đầu tiên!</li>';
+            }
+
+            // Hiển thị từ mới nhất đến cũ nhất
+            transactions.slice().reverse().forEach(trans => {
+                if (trans.type === 'income') {
+                    totalIncome += trans.amount;
+                } else {
+                    totalExpense += trans.amount;
+                }
+
+                const li = document.createElement('li');
+                li.className = 'transaction-item';
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'transaction-info';
+
+                const title = document.createElement('h4');
+                title.textContent = trans.desc;
+
+                const sub = document.createElement('span');
+                sub.textContent = `${trans.category} • ${trans.date}`;
+
+                infoDiv.appendChild(title);
+                infoDiv.appendChild(sub);
+
+                const rightDiv = document.createElement('div');
+                rightDiv.className = 'transaction-right';
+
+                const amountSpan = document.createElement('strong');
+                amountSpan.className = trans.type === 'income' ? 'text-green' : 'text-red';
+                amountSpan.textContent = (trans.type === 'income' ? '+' : '-') + formatVND(trans.amount);
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-btn';
+                delBtn.textContent = '×';
+                delBtn.title = 'Xóa giao dịch';
+                delBtn.onclick = () => deleteTransaction(trans.id);
+
+                rightDiv.appendChild(amountSpan);
+                rightDiv.appendChild(delBtn);
+
+                li.appendChild(infoDiv);
+                li.appendChild(rightDiv);
+                listEl.appendChild(li);
+            });
+
+            const balance = totalIncome - totalExpense;
+            totalIncomeEl.textContent = formatVND(totalIncome);
+            totalExpenseEl.textContent = formatVND(totalExpense);
+            totalBalanceEl.textContent = formatVND(balance);
+            totalBalanceEl.className = 'amount ' + (balance >= 0 ? 'text-dark' : 'text-red');
+        }
+
+        function deleteTransaction(id) {
+            transactions = transactions.filter(t => t.id !== id);
+            saveTransactions();
+            updateUI();
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const type = document.getElementById('trans-type').value;
+            const category = document.getElementById('trans-category').value;
+            const desc = document.getElementById('trans-desc').value.trim();
+            const amount = parseFloat(document.getElementById('trans-amount').value);
+
+            if (!desc || isNaN(amount) || amount <= 0) {
+                alert('Vui lòng nhập đầy đủ nội dung và số tiền hợp lệ!');
+                return;
+            }
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('vi-VN');
+
+            const newTrans = {
+                id: Date.now(),
+                type,
+                category,
+                desc,
+                amount,
+                date: dateStr
+            };
+
+            transactions.push(newTrans);
+            saveTransactions();
+            updateUI();
+
+            // Reset form nhập liệu
+            document.getElementById('trans-desc').value = '';
+            document.getElementById('trans-amount').value = '';
+        });
+
+        clearAllBtn.addEventListener('click', function() {
+            if (confirm('Bạn có chắc muốn xóa toàn bộ lịch sử giao dịch không?')) {
+                transactions = [];
+                saveTransactions();
+                updateUI();
+            }
+        });
+
+        // Hiển thị dữ liệu khi tải trang
+        updateUI();
+    </script>
+</body>
+</html>
